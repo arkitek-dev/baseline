@@ -94,11 +94,36 @@
     return Object.hasOwn(window.GUIDES, key) ? key : window.DEFAULT_GUIDE;
   }
 
+  function hasGuideAccess(key) {
+    const storageKey = "unlocked:" + key;
+    if (store.get(storageKey) === true) return true;
+    try {
+      return Number(localStorage.getItem("baseline:" + storageKey)) > Date.now();
+    } catch {
+      return false;
+    }
+  }
+
+  function rememberGuideAccess(key) {
+    const storageKey = "unlocked:" + key;
+    const savedInTab = store.set(storageKey, true);
+    try {
+      const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+      localStorage.setItem("baseline:" + storageKey, String(Date.now() + thirtyDays));
+      return true;
+    } catch {
+      return savedInTab;
+    }
+  }
+
   function requireGuide(key) {
-    if (store.get("unlocked:" + key) === true) return true;
+    if (hasGuideAccess(key)) return true;
     location.replace("../" + encodeURIComponent(key) + "/");
     return false;
   }
 
-  window.Funnel = { F, store, src, httpsUrl, formEndpoint, toEndpoint, guideKey, requireGuide };
+  window.Funnel = {
+    F, store, src, httpsUrl, formEndpoint, toEndpoint, guideKey,
+    hasGuideAccess, rememberGuideAccess, requireGuide
+  };
 })();

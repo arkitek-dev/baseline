@@ -38,9 +38,28 @@ function normalizePhone(value) {
   return /^[2-9][0-9]{2}[2-9][0-9]{6}$/.test(national) ? "+1" + national : "";
 }
 
-const storageReady = Funnel.store.set("browser-ready", true);
-button.disabled = !Funnel.formEndpoint(endpoint) || !storageReady;
-if (!storageReady) showError("Allow session storage in your browser to unlock the guide.");
+const guidePage = "../watch/?g=" + encodeURIComponent(guide);
+const downloadPages = {
+  schedule: "/baseline/schedule-download/",
+  pusher: "/baseline/github-pages-upload/guides/pusher-game-plan.pdf"
+};
+
+function showOpenGuide(href, moveFocus = false) {
+  const panel = document.createElement("div");
+  panel.className = "card";
+  const title = document.createElement("h2");
+  title.textContent = "Your guide is ready";
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.href = href;
+  link.textContent = "Open my guide";
+  panel.append(title, link);
+  form.replaceWith(panel);
+  if (moveFocus) link.focus();
+}
+
+button.disabled = !Funnel.formEndpoint(endpoint);
+if (Funnel.hasGuideAccess?.(guide)) showOpenGuide(guidePage);
 else if (button.disabled) showError("Guide requests are temporarily unavailable.");
 
 form.addEventListener("submit", async (event) => {
@@ -77,17 +96,24 @@ form.addEventListener("submit", async (event) => {
     _gotcha: data._gotcha
   });
   if (!accepted) {
-    showError("We couldn’t confirm your request. Please try again.");
+    showError("We couldn’t confirm your request. Try again, or open this page in Safari or Chrome. If you already submitted, message @ap.tennis for the guide.");
     button.disabled = false;
     button.textContent = previousLabel;
     return;
   }
 
-  if (!Funnel.store.set("unlocked:" + guide, true)) {
-    showError("Your request was received. This browser couldn’t open the guide. Contact @ap.tennis for help.");
+  const savedAccess = Funnel.rememberGuideAccess
+    ? Funnel.rememberGuideAccess(guide)
+    : Funnel.store.set("unlocked:" + guide, true);
+  if (!savedAccess) {
+    if (Object.hasOwn(downloadPages, guide)) {
+      showOpenGuide(downloadPages[guide], true);
+      return;
+    }
+    showError("Your request was received. Message @ap.tennis for the guide.");
     button.textContent = previousLabel;
     return;
   }
   Funnel.store.set("guide", guide);
-  location.assign("../watch/?g=" + encodeURIComponent(guide));
+  location.assign(guidePage);
 });

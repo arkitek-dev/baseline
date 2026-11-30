@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apply | Baseline</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232E5B8A'/><circle cx='16' cy='16' r='8' fill='%23D8F04A'/></svg>">
+<link rel="stylesheet" href="../funnel/funnel.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><b>Baseline<span>.</span> | Inner Circle</b><div class="steps" aria-label="Step 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></div></div></div>
+
+<main class="wrap" id="application-content" hidden>
+  <header class="court-banner compact">
+  <p class="eyebrow">Free Game Plan Call</p>
+  <h1>Let's find what's costing you matches.</h1>
+  <p class="lede">A few quick questions so I can prep for your call. Your answers help me send you to the right call.</p>
+  </header>
+
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <form id="app" class="card" method="post" novalidate>
+    <!-- 1 -->
+    <div class="qstep on">
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+      <div class="field"><label for="ig">Instagram handle (optional)</label><input id="ig" name="instagram" type="text" placeholder="@" maxlength="80"></div>
+    </div>
+    <!-- 2 -->
+    <div class="qstep">
+      <fieldset><legend>How old are you?</legend>
+        <label class="opt"><input type="radio" name="age" value="under 25" data-pts="0" required> Under 25</label>
+        <label class="opt"><input type="radio" name="age" value="25-34" data-pts="1"> 25–34</label>
+        <label class="opt"><input type="radio" name="age" value="35-44" data-pts="2"> 35–44</label>
+        <label class="opt"><input type="radio" name="age" value="45+" data-pts="2"> 45+</label>
+      </fieldset>
+      <fieldset><legend>Where's your game right now?</legend>
+        <label class="opt"><input type="radio" name="level" value="coming back after time off" data-pts="2" required> Coming back after time off</label>
+        <label class="opt"><input type="radio" name="level" value="playing league / tournaments" data-pts="2"> Playing league or tournaments now</label>
+        <label class="opt"><input type="radio" name="level" value="social / rec" data-pts="1"> Mostly social or rec play</label>
+        <label class="opt"><input type="radio" name="level" value="newer to tennis" data-pts="0"> Newer to tennis</label>
+      </fieldset>
+    </div>
+    <!-- 3 -->
+    <div class="qstep">
+      <fieldset><legend>What do you want most in the next 90 days?</legend>
+        <label class="opt"><input type="radio" name="goal" value="win more matches" required> Win more matches (league, tournaments, the guy who has my number)</label>
+        <label class="opt"><input type="radio" name="goal" value="get back in shape + back on court"> Get my body back and get back on court</label>
+        <label class="opt"><input type="radio" name="goal" value="play injury-free"> Play hard without getting hurt</label>
+        <label class="opt"><input type="radio" name="goal" value="get decent socially"> Get good enough to play with friends, clients, the club</label>
+      </fieldset>
+      <fieldset><legend>Realistically, how many hours a week can you give tennis and training?</legend>
+        <label class="opt"><input type="radio" name="hours" value="under 2" data-pts="0" required> Under 2</label>
+        <label class="opt"><input type="radio" name="hours" value="2-4" data-pts="2"> 2–4</label>
+        <label class="opt"><input type="radio" name="hours" value="4+" data-pts="2"> 4 or more</label>
+      </fieldset>
+    </div>
+    <!-- 4 -->
+    <div class="qstep">
+      <div class="field"><label for="blocker">What's gotten in the way so far?</label><textarea id="blocker" name="blocker" maxlength="1000" placeholder="Time, nerves in matches, no plan, no one to practice with…" required></textarea></div>
+      <fieldset><legend>If we're a fit, when do you want to start?</legend>
+        <label class="opt"><input type="radio" name="timeline" value="now" data-pts="3" required> Right away</label>
+        <label class="opt"><input type="radio" name="timeline" value="within a month" data-pts="2"> Within a month</label>
+        <label class="opt"><input type="radio" name="timeline" value="1-3 months" data-pts="1"> In 1–3 months</label>
+        <label class="opt"><input type="radio" name="timeline" value="just exploring" data-pts="0"> Just exploring for now</label>
+      </fieldset>
+    </div>
+    <!-- 5 -->
+    <div class="qstep">
+      <fieldset><legend>To reach that goal, what are you open to investing in your tennis over the next 3 months? (Coaching, training, court time.)</legend>
+        <label class="opt"><input type="radio" name="investment" value="$3,000+" data-pts="3" data-budget="3" required> $3,000 or more</label>
+        <label class="opt"><input type="radio" name="investment" value="$1,000-$3,000" data-pts="2" data-budget="2"> $1,000 to $3,000</label>
+        <label class="opt"><input type="radio" name="investment" value="$300-$1,000" data-pts="1" data-budget="1"> $300 to $1,000</label>
+        <label class="opt"><input type="radio" name="investment" value="under $300" data-pts="0" data-budget="0"> Under $300</label>
+        <label class="opt"><input type="radio" name="investment" value="not now - free community" data-pts="0" data-budget="0"> Nothing right now, I just want the free community</label>
+      </fieldset>
+      <div class="field"><label for="notes">Anything else I should know? (optional)</label><textarea id="notes" name="notes" maxlength="1000"></textarea></div>
+    </div>
+
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="nav">
+      <button class="btn ghost" type="button" id="back" hidden>Back</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </div>
+  </form>
+</main>
+<footer>Baseline · Inner Circle</footer>
+
+<script src="../funnel/config.js"></script>
+<script src="../funnel/guides.js"></script>
+<script src="../funnel/funnel.js"></script>
+<script>
+const F = Funnel.F, form = document.getElementById("app");
+const steps = [...form.querySelectorAll(".qstep")];
+const nextBtn = document.getElementById("next"), backBtn = document.getElementById("back"), err = document.getElementById("err");
+let at = 0;
+
+
+const guideKey = Funnel.guideKey();
+form.addEventListener("submit", (event) => event.preventDefault());
+
+function show(i) {
+  steps.forEach((s, j) => s.classList.toggle("on", j === i));
+  backBtn.hidden = i === 0;
+  nextBtn.textContent = i === steps.length - 1 ? "Book my call" : "Next";
+  document.getElementById("bar").style.width = `${((i + 1) / steps.length) * 100}%`;
+  err.hidden = true;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function valid(i) {
+  const s = steps[i];
+  for (const el of s.querySelectorAll("[required]")) {
+    if (el.type === "radio") { if (!s.querySelector(`input[name="${el.name}"]:checked`)) return "Pick one option for each question."; }
+    else if (!el.value.trim()) return "Fill in the required fields.";
+    else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) return "That email doesn't look right.";
+  }
+  return "";
+}
+
+function score() {
+  let pts = 0;
+  form.querySelectorAll("input[type=radio]:checked").forEach(r => pts += Number(r.dataset.pts || 0));
+  return pts; // Maximum 12. The goal is unscored.
+}
+
+backBtn.onclick = () => show(--at);
+nextBtn.onclick = async () => {
+  const m = valid(at);
+  if (m) { err.textContent = m; err.hidden = false; return; }
+  if (at < steps.length - 1) return show(++at);
+
+  nextBtn.disabled = true; nextBtn.textContent = "Sending…";
+  const data = Object.fromEntries(new FormData(form).entries());
+  const pts = score();
+  const budget = Number(form.querySelector("input[name=investment]:checked").dataset.budget);
+  const tier = (budget >= F.strategyBudgetMin && data.timeline !== "just exploring" && pts >= F.strategyScoreMin) ? "strategy" : "intro";
+  const payload = {
+    ...Funnel.src, ...data, guide: guideKey, score: pts, tier
+  };
+  const ok = await Funnel.toEndpoint(F.sheetsEndpoint, "application", payload);
+  if (!ok) {
+    err.textContent = "We couldn’t confirm your application. Please try again.";
+    err.hidden = false;
+    nextBtn.disabled = false;
+    nextBtn.textContent = "Book my call";
+    return;
+  }
+  if (!Funnel.store.set("booking:" + guideKey, tier)) {
+    err.textContent = "Your application was received. Contact @ap.tennis to schedule.";
+    err.hidden = false;
+    nextBtn.textContent = "Application received";
+    return;
+  }
+  location.assign("../next/?g=" + encodeURIComponent(guideKey));
+};
+if (Funnel.requireGuide(guideKey)) {
+  document.getElementById("application-content").hidden = false;
+  show(0);
+  if (!Funnel.formEndpoint(F.sheetsEndpoint)) {
+    nextBtn.disabled = true;
+    err.textContent = "Applications are temporarily unavailable.";
+    err.hidden = false;
+  }
+}
+</script>
+</body>
+</html>

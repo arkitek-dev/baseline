@@ -1,0 +1,45 @@
+{
+  "siteUrl": "https://arkitek-dev.github.io/baseline/",
+  "defaultGuide": "schedule",
+  "guides": [
+    {
+      "slug": "schedule",
+      "status": "live",
+      "pdf": "The-9-to-5-Tennis-Protocol.pdf",
+      "guideName": "The 9-to-5 Tennis Protocol",
+      "eyebrow": "Free 4-week plan + training video",
+      "headline": "Win more matches in 4 weeks on 4 hours a week.",
+      "lede": "The exact practice plan and weekly schedule I'd give any adult player with a day job who's tired of losing matches they should win.",
+      "bullets": [
+        "A full week built around a 9-to-5, with only 2.5 hours on court and every session mapped out for 4 weeks",
+        "Why your practice reps disappear in matches, and the scoring fix that makes them stick",
+        "Handicapped tiebreaks: how to turn a match against a weaker player into your hardest practice of the week",
+        "Two 20-minute leg sessions that keep your knees fresh for the third set"
+      ],
+      "button": "Send me the schedule",
+      "ogKicker": "Free guide",
+      "ogTitle": "The 9-to-5 Tennis Protocol",
+      "ogImageText": "THE 9-TO-5 TENNIS SCHEDULE",
+      "ogDescription": "Win more matches on about 4 hours a week. Free 4-week plan for adults with a day job."
+    },
+    {
+      "slug": "pusher",
+      "status": "live",
+      "pdf": "guides/pusher-game-plan.pdf",
+      "guideName": "The Pusher Game Plan",
+      "eyebrow": "Match play · Free guide",
+      "headline": "The Pusher Game Plan",
+      "lede": "How to play someone who gets everything back.",
+      "bullets": [
+        "Use three rally patterns to draw a weaker reply.",
+        "Know when to approach and how to handle the first volley or lob.",
+        "Rehearse the plan in a 25-minute partner session."
+      ],
+      "button": "Get the game plan",
+      "ogKicker": "Free guide",
+      "ogTitle": "The Pusher Game Plan",
+      "ogImageText": "THE PUSHER GAME PLAN",
+      "ogDescription": "A free three-page tennis guide with rally patterns, net approaches, and a 25-minute practice session."
+    }
+  ]
+}

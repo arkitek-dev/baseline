@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy | Baseline</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232E5B8A'/><circle cx='16' cy='16' r='8' fill='%23D8F04A'/></svg>">
+<style>:root {
+  color-scheme: light;
+  --paper: #fcfaf3;
+  --cream: #f4f1e6;
+  --ink: #222822;
+  --muted: #4f5b4f;
+  --green: #334632;
+  --court: #334463;
+  --line: #c7cebe;
+  --panel: #eaeee3;
+  --ball: #d8e97e;
+  --err: #922919;
+  --display: Arial, Helvetica, sans-serif;
+  --body: Georgia, "Times New Roman", serif;
+  --util: Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
+.wrap { width: min(calc(100% - 2rem), 42rem); margin-inline: auto; }
+.landing { width: min(calc(100% - 2rem), 59rem); }
+.top { background: var(--green); color: var(--cream); padding-block: .8rem; }
+.top .wrap { width: min(calc(100% - 2rem), 59rem); display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.top b { text-transform: uppercase; font: 700 1rem/1.3 var(--display); }
+.top b span { color: var(--ball); }
+.steps { display: flex; gap: 5px; }
+.steps i { width: 15px; height: 3px; background: #ffffff55; }
+.steps i.on { background: var(--ball); }
+.court-banner { position: relative; isolation: isolate; background: var(--court); color: var(--cream); border: 1px solid #9aa8b8; padding: clamp(1.25rem, 4vw, 2.25rem); margin: 1.3rem 0 1.15rem; }
+.court-banner::before, .court-banner::after { content: ""; position: absolute; z-index: -1; opacity: .45; }
+.court-banner::before { inset: 0 23% 0 auto; border-right: 1px solid #b2bec9; }
+.court-banner::after { top: 50%; right: 0; width: 23%; border-top: 1px solid #b2bec9; }
+.court-banner .eyebrow { color: var(--ball); margin-top: 0; }
+.court-banner .lede { color: var(--cream); max-width: 34rem; margin-bottom: 0; }
+.eyebrow { font: 700 .875rem/1.4 var(--util); letter-spacing: .09em; text-transform: uppercase; color: var(--green); margin: 1.6rem 0 .55rem; }
+h1, h2, dt { font-family: var(--display); }
+h1 { font-size: clamp(2.25rem, 6.5vw, 4.4rem); line-height: .98; letter-spacing: -.045em; text-transform: uppercase; margin: 0 0 .85rem; max-width: 20ch; }
+.compact h1 { font-size: clamp(1.85rem, 5.5vw, 3.2rem); }
+h2 { font-size: 1.3rem; line-height: 1.15; text-transform: uppercase; color: var(--green); margin: 0 0 .4em; }
+.lede { font-size: 1.125rem; margin: 0 0 1.15rem; }
+.landing-columns { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 1.6rem; }
+.card { background: var(--panel); border: 1px solid var(--line); padding: clamp(1rem, 3vw, 1.45rem); }
+.field { margin-bottom: .8rem; }
+label { display: block; margin-bottom: .24rem; font: 700 .9rem/1.4 var(--display); }
+input[type=text], input[type=email], input[type=tel], textarea { width: 100%; border: 1px solid #778575; background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; padding: .55rem .7rem; border-radius: 2px; }
+input[type=checkbox], input[type=radio] { accent-color: var(--green); }
+textarea { min-height: 5.5rem; resize: vertical; }
+fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+legend { padding: 0; margin: 0 0 .55rem; font-weight: 700; }
+.opt { display: flex; gap: .6rem; align-items: start; background: var(--paper); border: 1px solid var(--line); margin-bottom: .4rem; padding: .55rem; cursor: pointer; }
+.opt input { margin-top: .2rem; }
+.opt:has(input:checked) { border-color: var(--green); }
+.consent { display: flex; align-items: baseline; gap: .4rem; color: var(--muted); font-weight: 400; margin: .15rem 0 .8rem; }
+.honeypot { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .65rem 1.05rem; background: var(--green); color: var(--cream); border: 1px solid var(--green); border-radius: 2px; text-align: center; text-decoration: none; font: 700 .95rem/1.25 var(--display); cursor: pointer; }
+.btn:hover { background: #1f3522; }
+.btn:disabled { cursor: not-allowed; opacity: .55; }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.ghost:hover { background: var(--paper); }
+#optin .btn { width: 100%; }
+:focus-visible { outline: 3px solid #945511; outline-offset: 3px; }
+.fine { font: .875rem/1.45 var(--display); color: var(--muted); margin: .7rem 0 0; }
+.err { color: var(--err); margin: .65rem 0 0; font: .9rem/1.4 var(--display); }
+.ticks { padding-left: 1.3rem; margin: .25rem 0 1rem; }
+.ticks li { margin-bottom: .5rem; }
+.ticks li::marker { color: var(--green); }
+.offer-action, .resource { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1rem; }
+.offer-action { background: var(--panel); border: 1px solid var(--line); border-top: 0; padding: .9rem 1rem; }
+.offer-action h2 { font-size: 1rem; margin-bottom: .15rem; }
+.offer-action p, .synopsis p { margin: 0; }
+.offer-action p { font-size: .94rem; }
+.offer-action .btn { flex-shrink: 0; }
+.resource { margin: .65rem 0 0; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.resource .eyebrow { margin: 0 0 .15rem; }
+.text-link { color: var(--green); text-decoration: underline; text-underline-offset: .2em; font: 700 .95rem/1.35 var(--display); cursor: pointer; }
+.program { margin-top: 1.65rem; }
+.program dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: .6rem 1rem; margin: 1rem 0; }
+.program dt { font-weight: 700; }
+.program dd { margin: 0; }
+.progress { height: 5px; background: var(--line); margin-bottom: 1rem; }
+.progress i { display: block; height: 100%; background: var(--green); }
+.qstep { display: none; }
+.qstep.on { display: block; }
+.nav { display: flex; gap: .5rem; margin-top: .65rem; }
+.nav .btn { flex: 1; }
+footer { margin: 2.5rem 0 1.75rem; color: var(--muted); text-align: center; font: 700 .875rem/1.4 var(--util); text-transform: uppercase; }
+@media (max-width: 600px) {
+  .landing-columns { grid-template-columns: 1fr; gap: .4rem; }
+  .court-banner { margin-top: .85rem; }
+  .offer-action { flex-wrap: wrap; }
+  .offer-action .btn { width: 100%; }
+}
+.field-hint { display: block; margin: .3rem 0 0; color: var(--muted); font: .875rem/1.4 var(--display); }
+.field-error { margin: .3rem 0 0; color: var(--err); font: 700 .875rem/1.4 var(--display); }
+input[aria-invalid="true"] { border-color: var(--err); }
+</style>
+<style>.legal h2{margin:28px 0 8px;font-size:1.15rem}.legal p,.legal li{line-height:1.6}.legal ul{padding-left:20px}</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><b>Baseline<span>.</span> | Inner Circle</b></div></div>
+<main class="wrap legal">
+<header class="court-banner compact">
+<p class="eyebrow">Last updated December 1, 2026</p>
+<h1>Privacy Policy</h1>
+</header>
+
+<p>This policy explains what information Baseline | Inner Circle ("Baseline," "I," "me") collects when you use this website or message me on Instagram (@baseline.income and @ap.tennis), how I use it, and the choices you have. Baseline is run by Aiden Paek, a tennis coach based in Oregon, USA.</p>
+
+<h2>What I collect</h2>
+<ul>
+<li><b>Information you give me on this website:</b> your name, email address, phone number, and answers to the short questions on the guide and application forms.</li>
+<li><b>Instagram activity directed at my account:</b> when you comment on my posts, send me a direct message, or reply to a story, I receive your Instagram username, the message or comment text, and the time it was sent. I only receive this when you contact me or interact with my content.</li>
+<li><b>Basic technical data:</b> the hosting provider and tools I use may log standard information such as your IP address and browser type.</li>
+</ul>
+
+<h2>How I use it</h2>
+<ul>
+<li>To send you the guide or resource you asked for, and to reply to your comments and messages.</li>
+<li>To follow up about your tennis goals and invite you to book a call, if you showed interest.</li>
+<li>To send emails or texts only if you agreed to receive them. You can opt out at any time.</li>
+<li>To keep records of conversations so I can pick up where we left off, and to improve my content and coaching.</li>
+</ul>
+
+<h2>Automated replies and AI</h2>
+<p>Some of my Instagram replies are sent by automated software, and some drafts may be written with the help of AI tools. Messages you send me may be processed by those tools to prepare a reply. I review conversations and can step in personally. If you would rather talk to me directly, tell me and I will reply myself.</p>
+
+<h2>Who I share it with</h2>
+<p>I do not sell your personal information. I share it only with service providers that help me run Baseline, such as Meta (Instagram), Google (form storage and scheduling), GitHub (website hosting), and AI and software tools that help me reply to messages. They may only use it to provide their services to me. I may also share information if the law requires it.</p>
+
+<h2>How long I keep it</h2>
+<p>I keep your information for as long as I need it for the purposes above, or until you ask me to delete it. If you ask me to delete your data, I will do so within 30 days, except where I must keep something for legal or record-keeping reasons.</p>
+
+<h2>Your choices and data deletion</h2>
+<ul>
+<li><b>Stop messages:</b> reply STOP to any message from me, or tell me you no longer want to hear from me, and I will stop contacting you.</li>
+<li><b>See or delete your data:</b> send me a direct message on Instagram at @baseline.income asking to see or delete your information, and include the name or username you used. I will confirm once it is done.</li>
+<li>Depending on where you live, you may have additional rights, such as correcting your information or asking for a copy of it. Contact me and I will respond.</li>
+</ul>
+
+<h2>Security</h2>
+<p>I take reasonable steps to protect your information, but no online service is completely secure.</p>
+
+<h2>Children</h2>
+<p>My content and coaching are for adults. I do not knowingly collect information from anyone under 18. If you believe a child has given me information, contact me and I will delete it.</p>
+
+<h2>Changes</h2>
+<p>I may update this policy. The date at the top shows when it last changed.</p>
+
+<h2>Contact</h2>
+<p>Send a direct message to @baseline.income on Instagram, or use the contact options on this site.</p>
+
+</main>
+<footer><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a> · Baseline · Inner Circle</footer>
+</body>
+</html>

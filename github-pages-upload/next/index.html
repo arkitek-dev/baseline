@@ -42,7 +42,9 @@
     <a class="btn" id="intro-link" hidden target="_blank" rel="noopener">Book my 15-minute call</a>
   </section>
 
-  <p class="fine" id="nolink" hidden>Booking link coming soon. DM me COMEBACK on Instagram (@ap.tennis) and I'll set it up.</p>
+  <iframe id="calendar" class="booking-frame" title="Available call times on Google Calendar"
+          referrerpolicy="no-referrer" hidden></iframe>
+  <p class="fine" id="nolink" hidden>Your application is in. DM @baseline.income with a day, time, and time zone that work for you.</p>
 </main>
 <footer>Baseline · Inner Circle</footer>
 
@@ -63,6 +65,15 @@ if (Funnel.requireGuide(guideKey)) {
       const link = document.getElementById(tier + "-link");
       link.href = url.href;
       link.hidden = false;
+
+      if (url.origin === "https://calendar.google.com" &&
+          /^\/calendar\/(?:u\/\d+\/)?appointments\/schedules\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)) {
+        const calendar = document.getElementById("calendar");
+        const embed = new URL(url.pathname, url.origin);
+        embed.searchParams.set("gv", "true");
+        calendar.src = embed.href;
+        calendar.hidden = false;
+      }
     } else {
       document.getElementById("nolink").hidden = false;
     }

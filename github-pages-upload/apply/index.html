@@ -103,7 +103,7 @@ form.addEventListener("submit", (event) => event.preventDefault());
 function show(i) {
   steps.forEach((s, j) => s.classList.toggle("on", j === i));
   backBtn.hidden = i === 0;
-  nextBtn.textContent = i === steps.length - 1 ? "Book my call" : "Next";
+  nextBtn.textContent = i === steps.length - 1 ? "Continue to booking" : "Next";
   document.getElementById("bar").style.width = `${((i + 1) / steps.length) * 100}%`;
   err.hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -144,11 +144,11 @@ nextBtn.onclick = async () => {
     err.textContent = "We couldn’t confirm your application. Please try again.";
     err.hidden = false;
     nextBtn.disabled = false;
-    nextBtn.textContent = "Book my call";
+    nextBtn.textContent = "Continue to booking";
     return;
   }
   if (!Funnel.store.set("booking:" + guideKey, tier)) {
-    err.textContent = "Your application was received. Contact @ap.tennis to schedule.";
+    err.textContent = "Your application was received. DM @baseline.income with a day, time, and time zone that work for you.";
     err.hidden = false;
     nextBtn.textContent = "Application received";
     return;

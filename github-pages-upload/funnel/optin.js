@@ -41,7 +41,8 @@ function normalizePhone(value) {
 const guidePage = "../watch/?g=" + encodeURIComponent(guide);
 const downloadPages = {
   schedule: "/baseline/schedule-download/",
-  pusher: "/baseline/github-pages-upload/guides/pusher-game-plan.pdf"
+  pusher: "/baseline/github-pages-upload/guides/pusher-game-plan.pdf",
+  fitness: "/baseline/github-pages-upload/guides/tennis-fitness-plan.pdf"
 };
 
 function showOpenGuide(href, moveFocus = false) {

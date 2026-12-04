@@ -40,6 +40,25 @@
       "ogTitle": "The Pusher Game Plan",
       "ogImageText": "THE PUSHER GAME PLAN",
       "ogDescription": "A free three-page tennis guide with rally patterns, net approaches, and a 25-minute practice session."
+    },
+    {
+      "slug": "fitness",
+      "status": "live",
+      "pdf": "guides/tennis-fitness-plan.pdf",
+      "guideName": "The Tennis Fitness Plan",
+      "eyebrow": "Fitness · Free guide",
+      "headline": "The Tennis Fitness Plan",
+      "lede": "Three short sessions a week to last the third set and stay on court after 35.",
+      "bullets": [
+        "Two 25-minute strength sessions built for tennis legs, calves and shoulders.",
+        "One 20-minute court-speed session that matches how points are actually played.",
+        "A 10-minute warm-up for every hit and a simple 4-week progression."
+      ],
+      "button": "Get the fitness plan",
+      "ogKicker": "Free guide",
+      "ogTitle": "The Tennis Fitness Plan",
+      "ogImageText": "THE TENNIS FITNESS PLAN",
+      "ogDescription": "A free three-page tennis fitness plan for players 35+: two strength sessions, one court-speed session and a warm-up."
     }
   ]
 }

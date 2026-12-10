@@ -5,7 +5,7 @@ const button = form.querySelector('button[type="submit"]');
 const error = document.getElementById("err");
 const guide = form.dataset.guide;
 const endpoint = Funnel.F.sheetsEndpoint;
-const fields = Object.fromEntries(["name", "email", "phone"].map((key) => [
+const fields = Object.fromEntries(["name", "email", "phone", "instagram"].map((key) => [
   key, { input: document.getElementById(key), error: document.getElementById(key + "-error") }
 ]));
 
@@ -73,11 +73,13 @@ form.addEventListener("submit", async (event) => {
   const at = emailText.lastIndexOf("@");
   const email = at < 0 ? emailText : emailText.slice(0, at) + emailText.slice(at).toLowerCase();
   const phone = normalizePhone(data.phone);
+  const instagram = data.instagram.trim().replace(/^@/, "").toLowerCase();
   const errors = {
     name: /\p{L}/u.test(name) && name.length <= 120 ? "" : "Enter your name.",
     email: !fields.email.input.validity.typeMismatch && email.length <= 254 &&
       /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(email)
       ? "" : "Enter an email address like name@example.com.",
+    instagram: /^[a-z0-9._]{1,30}$/.test(instagram) ? "" : "Enter your Instagram username, like @username.",
     phone: phone ? "" : "Enter a 10-digit US or Canadian number, or include + and the country code."
   };
   showError("");
@@ -92,7 +94,7 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   button.textContent = "Submitting…";
   const accepted = await Funnel.toEndpoint(endpoint, "lead", {
-    ...Funnel.src, name, email, phone, guide,
+    ...Funnel.src, name, email, phone, instagram, guide,
     email_updates: data.email_updates === "yes" ? "yes" : "no",
     _gotcha: data._gotcha
   });

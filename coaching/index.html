@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Baseline coaching: three ways to work with Aiden on your tennis, six-month programs from a tailored plan to weekly one-on-one coaching.">
+<meta name="description" content="Baseline coaching: three ways to work with Aiden on your tennis — 3-month self-guided Baseline, 6-month Competitor group coaching, or 6-month 1-on-1 VIP.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232E5B8A'/><circle cx='16' cy='16' r='8' fill='%23D8F04A'/></svg>">
 <link rel="canonical" href="https://arkitek-dev.github.io/baseline/coaching/">
 <!-- Link preview (Instagram DMs, iMessage, Telegram, Facebook). Must stay in the static HTML. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baseline. | Inner Circle">
 <meta property="og:title" content="Baseline coaching">
-<meta property="og:description" content="Six-month coaching programs: Baseline, Competitor and VIP.">
+<meta property="og:description" content="Baseline (3 months), Competitor (6 months) and VIP (6 months) coaching built for players with a day job.">
 <meta property="og:url" content="https://arkitek-dev.github.io/baseline/coaching/">
+<meta property="og:image" content="https://arkitek-dev.github.io/baseline/og/join.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arkitek-dev.github.io/baseline/og/join.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}a{color:inherit}</style>
 <title>Baseline Coaching</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=IBM+Plex+Mono:wght@500&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
 <style>
-/* Layout: same court-green masthead as /join, then three tier cards that stack on phones. */
+/* Layout: same court-green masthead as /join, then three tier cards, program breakdown, coach bio, and FAQ. */
 :root{
   --bg:#F6F8F2; --ink:#16241D; --muted:#5A6B61; --line:#D6DDD2;
   --accent:#1E6A47; --ball:#D8F04A; --surround:#3B7550; --court:#2E5B8A; --court-line:rgba(250,250,245,.88); --band-ink:#F7F8F3;
@@ -51,8 +55,8 @@ main .wrap{max-width:68rem}
 footer .brand .dot{background:var(--accent)}
 .kicker{margin-top:2.5rem;font-family:var(--util);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ball)}
 h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.5rem,9vw,4rem);line-height:.95;letter-spacing:.005em;margin:.5rem 0 0;text-wrap:balance}
-.dek{font-size:1.15rem;line-height:1.5;margin:1rem 0 0;max-width:34rem;opacity:.9}
-main .wrap{padding-block:2.5rem 3rem}
+.dek{font-size:1.15rem;line-height:1.5;margin:1rem 0 0;max-width:36rem;opacity:.9}
+main .wrap{padding-block:2.5rem 3.5rem}
 main p{margin:0 0 1.15rem}
 h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.75rem;letter-spacing:.02em;line-height:1.05;margin:0 0 .25rem}
 footer{border-top:1px solid var(--line)}
@@ -81,70 +85,159 @@ footer .brand{color:var(--ink);font-size:1.1rem}
 .unsure .k{font-family:var(--util);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .unsure p{margin:.4rem 0 0;font-size:1.1rem}
 .unsure a{font-weight:700;color:var(--accent)}
+
+.section{margin-top:3rem;padding-top:2.25rem;border-top:1px solid var(--line)}
+.section .k{font-family:var(--util);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.section-sub{max-width:44rem;color:var(--muted);margin:.35rem 0 1.5rem}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem}
+.step{border:1px solid var(--line);border-radius:10px;padding:1.25rem;background:var(--bg)}
+.step .num{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--accent);margin-bottom:.45rem}
+.step h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;margin:0 0 .35rem}
+.step p{margin:0;font-size:.96rem;line-height:1.55}
+
+.coach-card{background:var(--panel);border-radius:10px;padding:1.5rem 1.75rem;display:grid;gap:.85rem}
+.coach-card h2{margin:0}
+.coach-facts{list-style:none;padding:0;margin:.25rem 0 0;display:grid;gap:.45rem;border-top:1px solid var(--line);padding-top:.85rem}
+.coach-facts li{font-size:.96rem;padding-left:1.35rem;position:relative}
+.coach-facts li::before{content:"";position:absolute;left:.15rem;top:.55rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+
+.faq{display:grid;gap:.85rem}
+.faq-item{border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.25rem;background:var(--bg)}
+.faq-item h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.2rem;letter-spacing:.02em;margin:0 0 .3rem}
+.faq-item p{margin:0;font-size:.96rem;line-height:1.55;color:var(--muted)}
+.faq-item a{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap"><div class="court">
 <div class="brand"><span class="word">Baseline<span class="dot" aria-hidden="true"></span></span><span class="sep" aria-hidden="true"></span><span class="t">Coaching</span></div>
-<div class="kicker">Work with Aiden · 6-month programs</div>
+<div class="kicker">Work with Aiden · 3 &amp; 6-month programs</div>
 <h1>Pick how you want to train</h1>
-<p class="dek">Six months of coaching for players with a day job who want to win more matches. Every tier is paid upfront, because real results take commitment from both of us.</p>
+<p class="dek">Structured coaching for players with a day job who want to win more matches. Start with a 3-month sprint or commit to six months of active coaching. Every tier is paid upfront.</p>
 </div></div></header>
 <main><div class="wrap">
 <div class="unsure"><div class="k">Not sure which one fits?</div>
-<p>Book a free Game Plan Call. We'll find what's costing you matches, and I'll tell you which tier makes sense, if any. <a href="../github-pages-upload/apply/">Apply for a call</a></p></div>
+<p>Book a free 30-minute player assessment call. We'll find what's costing you matches, and I'll tell you which tier makes sense, if any. <a href="../book/">Pick an open time</a></p></div>
 <div class="tiers">
 
 <section class="tier" aria-labelledby="t-baseline">
-<div class="lbl">Test the waters</div>
+<div class="lbl">Test the waters · 3 months</div>
 <h2 id="t-baseline">Baseline</h2>
 <div class="price">$500</div>
-<div class="terms">6 months · paid upfront</div>
-<p class="sum">A plan built for you, for players who want structure and will put in the work on their own.</p>
+<div class="terms">3 months · paid upfront</div>
+<p class="sum">A self-guided 90-day reset for players who want clear structure around work and will put in the reps on their own.</p>
 <ul>
-<li>A tailored practice and training plan built around your schedule</li>
-<li>A nutrition plan</li>
-<li>Monthly check-ins, and I update your plan</li>
-<li>The members' Telegram group</li>
+<li>Initial practice and off-court training setup built around your work week</li>
+<li>Solo court, wall, and gym blocks you can finish in 30–60 min/day</li>
+<li>Full access to all paid members' Telegram channels (training Q&amp;A, match chat, hitting partners, and all guides — beyond the free announcements channel)</li>
+<li>Monthly community check-in thread inside the group</li>
 <li class="plus">Upgrade within 30 days and your $500 counts toward Competitor or VIP</li>
 </ul>
 <a class="buy" href="https://buy.stripe.com/cNi7sM6uq7Iq2VMgKW48000">Get Baseline</a>
 <div class="secure">Secure checkout by Stripe</div>
 </section>
 
-<section class="tier" aria-labelledby="t-competitor">
-<div class="lbl">Coached in a group</div>
+<section class="tier pick" aria-labelledby="t-competitor">
+<div class="lbl">Core coached program · 6 months</div>
 <h2 id="t-competitor">Competitor</h2>
 <div class="price">$1,500</div>
 <div class="terms">6 months · paid upfront</div>
-<p class="sum">Everything in Baseline, plus live coaching each week and feedback on the matches you're actually playing.</p>
+<p class="sum">Everything in Baseline for a full six months, plus a custom plan updated monthly, nutrition, live calls, and match video feedback.</p>
 <ul>
-<li>Everything in Baseline</li>
-<li class="plus">A weekly live group call at a set time, recorded if you miss it</li>
-<li class="plus">A monthly video review of your match footage</li>
+<li>Everything in Baseline, for a full 6 months</li>
+<li class="plus">Custom training &amp; practice plan rebuilt around your calendar with monthly check-ins</li>
+<li class="plus">Custom nutrition plan for match energy and recovery</li>
+<li class="plus">Weekly live group coaching call at a set time, recorded if you miss it</li>
+<li class="plus">Monthly video review of your match footage</li>
 </ul>
 <a class="buy" href="https://buy.stripe.com/00w5kE0624wegMC66i48001">Get Competitor</a>
 <div class="secure">Secure checkout by Stripe</div>
 </section>
 
-<section class="tier pick" aria-labelledby="t-vip">
+<section class="tier" aria-labelledby="t-vip">
 <div class="lbl">Limited spots · one-on-one</div>
 <h2 id="t-vip">VIP</h2>
 <div class="price">$3,000</div>
 <div class="terms">6 months · paid upfront</div>
-<p class="sum">Everything in Competitor, plus one-on-one coaching with me every week. I keep this tier small so every client gets my full attention.</p>
+<p class="sum">Everything in Competitor, plus weekly one-on-one coaching with me every week. Kept small so every player gets full attention.</p>
 <ul>
 <li>Everything in Competitor</li>
-<li class="plus">A weekly one-on-one call on whatever you want to work on</li>
+<li class="plus">Weekly one-on-one call on whatever you want to work on</li>
 <li class="plus">Weekly match reviews instead of monthly</li>
-<li class="plus">A game plan from me before your important matches</li>
-<li class="plus">Message me on weekdays, with priority replies</li>
+<li class="plus">Pre-match game plans before your important matches</li>
+<li class="plus">Direct message me on weekdays, with priority replies</li>
 </ul>
 <a class="buy" href="https://buy.stripe.com/28E6oIg506Em67YbqC48002">Get VIP</a>
 <div class="secure">Secure checkout by Stripe</div>
 </section>
 
 </div>
+
+<section class="section" aria-labelledby="how-heading">
+<div class="k">How the program works</div>
+<h2 id="how-heading">From day one to match day</h2>
+<p class="section-sub">Most adults don't lose because they lack swing lessons. They lose because their weekly training doesn't match the pressure and fitness demands of real matches.</p>
+<div class="how">
+<article class="step">
+<div class="num">01</div>
+<h3>Audit your week</h3>
+<p>Right after checkout, you share your work hours, court access, injuries or tight spots, and what keeps costing you sets.</p>
+</article>
+<article class="step">
+<div class="num">02</div>
+<h3>Run a realistic plan</h3>
+<p>Your tennis blocks, wall drills, and strength/mobility work fit into 30–60 minutes a day so you show up sharp on weekends.</p>
+</article>
+<article class="step">
+<div class="num">03</div>
+<h3>Tighten from matches</h3>
+<p>In Competitor and VIP, we review your match footage, adjust the plan each month, and fix mental resets and shot selection under pressure.</p>
+</article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="coach-heading">
+<div class="coach-card">
+<div class="k">Who you're working with</div>
+<h2 id="coach-heading">Coach Aiden</h2>
+<p>I started playing around age 5, burned out near the end of high school, took three years off, and came back hitting on a wall with a focus-first approach. Everything inside Baseline is built around what actually translates to winning matches when tennis isn't your full-time job.</p>
+<ul class="coach-facts">
+<li>18 years of competitive playing experience (around UTR 9, pushing 10 on a good day)</li>
+<li>Competed at USTA Tennis On Campus (NIRSA) college club nationals</li>
+<li>Head high school coach in Oregon — district champion and state runner-up</li>
+<li>Has worked 72-hour weeks, so every training block respects a packed 9-to-5 calendar</li>
+</ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="faq-heading">
+<div class="k">Before you join</div>
+<h2 id="faq-heading">Common questions</h2>
+<p class="section-sub">Still deciding? <a href="../book/">Book a free 30-minute call</a> and we'll map out whether a tier fits your schedule.</p>
+<div class="faq">
+<article class="faq-item">
+<h3>What's the difference between the free and paid Telegram?</h3>
+<p>Everyone joins the same Baseline Telegram group. Free members see the guides announcement channel; any paid tier unlocks the full group — Q&amp;A threads, match discussions, hitting-partner networking, and all member feedback.</p>
+</article>
+<article class="faq-item">
+<h3>Do I need a hitting partner or court access every day?</h3>
+<p>No. Training blocks are built around what you actually have — including solo wall sessions, serve target work, and gym/mobility sessions you can knock out before or after work.</p>
+</article>
+<article class="faq-item">
+<h3>What if work or travel wrecks a week?</h3>
+<p>That's who this is built for. Baseline gives you flexible 30–60 minute templates; in Competitor and VIP we adapt your training calendar during check-ins whenever travel or long work weeks hit.</p>
+</article>
+<article class="faq-item">
+<h3>Can I start on Baseline and upgrade later?</h3>
+<p>Yes. If you upgrade from the 3-month Baseline sprint within 30 days, your entire $500 counts toward Competitor or VIP.</p>
+</article>
+<article class="faq-item">
+<h3>How do upfront payments and terms work?</h3>
+<p>Tiers are paid upfront in one payment through Stripe so both sides commit to the full block of work. See full program details in our <a href="../terms/">Terms of Service</a>.</p>
+</article>
+</div>
+</section>
+
 </div></main>
 <footer><div class="wrap"><div class="brand"><span class="word">Baseline<span class="dot" aria-hidden="true"></span></span><span class="sep" aria-hidden="true"></span><span class="t">Coaching</span></div><span><a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · Follow @aptennis on Instagram</span></div></footer>
 </body>

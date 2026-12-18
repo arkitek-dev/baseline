@@ -116,10 +116,9 @@
     }
   }
 
-  function requireGuide(key) {
-    if (hasGuideAccess(key)) return true;
-    location.replace("../" + encodeURIComponent(key) + "/");
-    return false;
+  // Old clients still call this before showing coaching and application pages.
+  function requireGuide() {
+    return true;
   }
 
   window.Funnel = {
